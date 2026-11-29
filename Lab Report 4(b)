@@ -1,0 +1,29 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Product {
+private:
+    string productName;
+    double price;
+
+public:
+    Product(string name, double p) {
+        productName = name;
+        price = p;
+    }
+
+    double operator-(Product other) {
+        return price - other.price;
+    }
+};
+
+int main() {
+    Product p1("Phone", 20000);
+    Product p2("Watch", 5000);
+
+    double diff = p1 - p2;
+    cout << "Price difference: " << diff << endl;
+
+    return 0;
+}
